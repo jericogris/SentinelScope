@@ -1,0 +1,13 @@
+[tool.pyrefly]
+search-path = [
+    ".",
+    "assessment-engine"
+]
+python-interpreter-path = ".venv/Scripts/python.exe"
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+extraPaths = [
+    "assessment-engine"
+]

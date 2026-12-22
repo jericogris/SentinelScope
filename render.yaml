@@ -1,0 +1,47 @@
+databases:
+  - name: sentinelscope-db
+    databaseName: sentinelscope
+    user: sentinel_user
+    plan: free
+
+services:
+  - type: web
+    name: sentinelscope-backend
+    runtime: docker
+    dockerfilePath: ./docker/backend.Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/v1/health
+    preDeployCommand: alembic upgrade head
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sentinelscope-db
+          property: connectionString
+      - key: USE_CELERY
+        value: "False"
+      - key: STRICT_SCOPE_ENFORCEMENT
+        value: "True"
+      - key: ALLOWED_ORIGINS
+        value: "*"
+
+  - type: web
+    name: sentinelscope-frontend
+    runtime: docker
+    dockerfilePath: ./docker/frontend.Dockerfile
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_API_URL
+        fromService:
+          type: web
+          name: sentinelscope-backend
+          property: hostport

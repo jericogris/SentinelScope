@@ -1,0 +1,5 @@
+search-path = [
+    ".",
+    "assessment-engine"
+]
+python-interpreter-path = ".venv/Scripts/python.exe"

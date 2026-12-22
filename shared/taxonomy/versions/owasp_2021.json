@@ -1,0 +1,289 @@
+{
+  "taxonomy_version": "2021.1",
+  "owasp_standard": "OWASP Top 10: 2021",
+  "asvs_version": "4.0.3",
+  "categories": [
+    {
+      "code": "A01",
+      "id": "A01:2021-Broken Access Control",
+      "name": "Broken Access Control",
+      "description": "Restrictions on what authenticated users are allowed to do are often not properly enforced.",
+      "cwe_examples": ["CWE-200", "CWE-201", "CWE-352", "CWE-614"]
+    },
+    {
+      "code": "A02",
+      "id": "A02:2021-Cryptographic Failures",
+      "name": "Cryptographic Failures",
+      "description": "Failures related to cryptography (or lack thereof), which often lead to sensitive data exposure or system compromise.",
+      "cwe_examples": ["CWE-259", "CWE-319", "CWE-327", "CWE-330"]
+    },
+    {
+      "code": "A03",
+      "id": "A03:2021-Injection",
+      "name": "Injection",
+      "description": "User-supplied data is not validated, filtered, or sanitized by the application before execution.",
+      "cwe_examples": ["CWE-79", "CWE-89", "CWE-77", "CWE-94"]
+    },
+    {
+      "code": "A04",
+      "id": "A04:2021-Insecure Design",
+      "name": "Insecure Design",
+      "description": "Risks related to design and architectural flaws, requiring more use of threat modeling and secure design patterns.",
+      "cwe_examples": ["CWE-209", "CWE-256", "CWE-501", "CWE-522"]
+    },
+    {
+      "code": "A05",
+      "id": "A05:2021-Security Misconfiguration",
+      "name": "Security Misconfiguration",
+      "description": "Missing appropriate security hardening across any part of the application stack or improperly configured permissions.",
+      "cwe_examples": ["CWE-16", "CWE-693", "CWE-798", "CWE-942"]
+    },
+    {
+      "code": "A06",
+      "id": "A06:2021-Vulnerable and Outdated Components",
+      "name": "Vulnerable and Outdated Components",
+      "description": "Components such as OS, web/application server, DBMS, applications, APIs and runtime environments that are unsupported or out of date.",
+      "cwe_examples": ["CWE-1104"]
+    },
+    {
+      "code": "A07",
+      "id": "A07:2021-Identification and Authentication Failures",
+      "name": "Identification and Authentication Failures",
+      "description": "Confirmation of the user's identity, authentication, and session management are critical to protect against authentication-related attacks.",
+      "cwe_examples": ["CWE-287", "CWE-384", "CWE-640", "CWE-799"]
+    },
+    {
+      "code": "A08",
+      "id": "A08:2021-Software and Data Integrity Failures",
+      "name": "Software and Data Integrity Failures",
+      "description": "Code and infrastructure that do not protect against integrity violations, such as untrusted plugins, libraries, or CDNs.",
+      "cwe_examples": ["CWE-494", "CWE-502", "CWE-829"]
+    },
+    {
+      "code": "A09",
+      "id": "A09:2021-Security Logging and Monitoring Failures",
+      "name": "Security Logging and Monitoring Failures",
+      "description": "Failures in logging, detection, monitoring, and active response that allow attackers to sustain foothold unnoticed.",
+      "cwe_examples": ["CWE-778", "CWE-117"]
+    },
+    {
+      "code": "A10",
+      "id": "A10:2021-Server-Side Request Forgery",
+      "name": "Server-Side Request Forgery",
+      "description": "SSRF flaws occur whenever a web application fetches a remote resource without validating the user-supplied URL.",
+      "cwe_examples": ["CWE-918"]
+    }
+  ],
+  "asvs_controls": {
+    "V14.4.1": {
+      "chapter_id": "V14",
+      "chapter_name": "Configuration",
+      "item_id": "V14.4.1",
+      "title": "Content-Security-Policy (CSP)",
+      "description": "Verify that every HTTP response includes a Content-Security-Policy (CSP) header that restricts the loading of untrusted resources and scripts.",
+      "level": 1
+    },
+    "V14.4.2": {
+      "chapter_id": "V14",
+      "chapter_name": "Configuration",
+      "item_id": "V14.4.2",
+      "title": "X-Content-Type-Options: nosniff",
+      "description": "Verify that all responses contain an X-Content-Type-Options: nosniff header.",
+      "level": 1
+    },
+    "V14.4.3": {
+      "chapter_id": "V14",
+      "chapter_name": "Configuration",
+      "item_id": "V14.4.3",
+      "title": "X-Frame-Options Clickjacking Defense",
+      "description": "Verify that all responses contain an X-Frame-Options header or CSP frame-ancestors directive to prevent framing/clickjacking.",
+      "level": 1
+    },
+    "V3.4.1": {
+      "chapter_id": "V3",
+      "chapter_name": "Session Management",
+      "item_id": "V3.4.1",
+      "title": "Cookie Secure Attribute",
+      "description": "Verify that cookie-based session tokens have the 'Secure' attribute set.",
+      "level": 1
+    },
+    "V3.4.2": {
+      "chapter_id": "V3",
+      "chapter_name": "Session Management",
+      "item_id": "V3.4.2",
+      "title": "Cookie HttpOnly Attribute",
+      "description": "Verify that cookie-based session tokens have the 'HttpOnly' attribute set.",
+      "level": 1
+    },
+    "V3.4.3": {
+      "chapter_id": "V3",
+      "chapter_name": "Session Management",
+      "item_id": "V3.4.3",
+      "title": "Cookie SameSite Attribute",
+      "description": "Verify that cookie-based session tokens have the 'SameSite' attribute set to Lax or Strict.",
+      "level": 1
+    },
+    "V9.1.1": {
+      "chapter_id": "V9",
+      "chapter_name": "Communications",
+      "item_id": "V9.1.1",
+      "title": "TLS Enforced on All Connections",
+      "description": "Verify that TLS is used for all incoming client connections and external API communications.",
+      "level": 1
+    },
+    "V9.1.2": {
+      "chapter_id": "V9",
+      "chapter_name": "Communications",
+      "item_id": "V9.1.2",
+      "title": "HTTP Strict Transport Security (HSTS)",
+      "description": "Verify that HTTP Strict Transport Security (HSTS) headers are included on all HTTPS responses with a minimum duration of one year.",
+      "level": 1
+    },
+    "V9.1.3": {
+      "chapter_id": "V9",
+      "chapter_name": "Communications",
+      "item_id": "V9.1.3",
+      "title": "HTTP to HTTPS Redirection",
+      "description": "Verify that all HTTP traffic is automatically and permanently redirected to HTTPS.",
+      "level": 1
+    },
+    "V14.3.3": {
+      "chapter_id": "V14",
+      "chapter_name": "Configuration",
+      "item_id": "V14.3.3",
+      "title": "Server Banner Information Disclosure",
+      "description": "Verify that the application server does not disclose software identity or version numbers in the 'Server' or 'X-Powered-By' headers.",
+      "level": 1
+    },
+    "V14.5.1": {
+      "chapter_id": "V14",
+      "chapter_name": "Configuration",
+      "item_id": "V14.5.1",
+      "title": "CORS Origin Validation and Credentials",
+      "description": "Verify that the application does not have a wildcard Access-Control-Allow-Origin header if credentials are supported.",
+      "level": 1
+    },
+    "V4.2.1": {
+      "chapter_id": "V4",
+      "chapter_name": "Access Control",
+      "item_id": "V4.2.1",
+      "title": "Anti-CSRF Tokens on Sensitive Actions",
+      "description": "Verify that sensitive operations utilize anti-CSRF tokens or SameSite=Strict cookies to prevent Cross-Site Request Forgery.",
+      "level": 1
+    },
+    "V4.2.2": {
+      "chapter_id": "V4",
+      "chapter_name": "Access Control",
+      "item_id": "V4.2.2",
+      "title": "CSRF Token Server-Side Validation",
+      "description": "Verify that anti-CSRF tokens are unique per user session and validated server-side on all state-changing requests.",
+      "level": 1
+    },
+    "V14.3.1": {
+      "chapter_id": "V14",
+      "chapter_name": "Configuration",
+      "item_id": "V14.3.1",
+      "title": "No Credentials or Secrets in Source Code",
+      "description": "Verify that production application code does not contain sensitive data or credentials such as private keys, API secrets, or passwords.",
+      "level": 1
+    },
+    "V7.4.1": {
+      "chapter_id": "V7",
+      "chapter_name": "Error Handling and Logging",
+      "item_id": "V7.4.1",
+      "title": "No Sensitive Diagnostic Exposure in Error Messages",
+      "description": "Verify that error handling does not expose detailed diagnostic information, such as stack traces, database error messages, or internal infrastructure details, to end users.",
+      "level": 1
+    }
+  },
+  "rule_mappings": {
+    "RULE-SEC-001": {
+      "rule_id": "RULE-SEC-001",
+      "name": "Missing Security Headers",
+      "owasp_code": "A05",
+      "asvs_control": "V14.4.1",
+      "cwe_id": "CWE-693",
+      "default_severity": "LOW",
+      "default_confidence": "HIGH",
+      "description": "Evaluates whether HTTP response headers include industry-standard defensive controls such as HSTS, Content-Security-Policy, X-Frame-Options, and X-Content-Type-Options.",
+      "remediation_guidance": "Configure the web server or reverse proxy to emit HSTS, CSP, X-Frame-Options: DENY, and X-Content-Type-Options: nosniff."
+    },
+    "RULE-SEC-002": {
+      "rule_id": "RULE-SEC-002",
+      "name": "Weak Cookie Security Attributes",
+      "owasp_code": "A01",
+      "asvs_control": "V3.4.1",
+      "cwe_id": "CWE-614",
+      "default_severity": "MEDIUM",
+      "default_confidence": "HIGH",
+      "description": "Audits cookies set by the application to verify that sensitive and session tokens enforce the Secure, HttpOnly, and SameSite attributes.",
+      "remediation_guidance": "Configure cookie serialization to append '; Secure; HttpOnly; SameSite=Lax' (or SameSite=Strict)."
+    },
+    "RULE-SEC-003": {
+      "rule_id": "RULE-SEC-003",
+      "name": "Missing HTTPS Enforcement Indicators",
+      "owasp_code": "A02",
+      "asvs_control": "V9.1.2",
+      "cwe_id": "CWE-319",
+      "default_severity": "HIGH",
+      "default_confidence": "HIGH",
+      "description": "Audits the target application to identify whether unencrypted plaintext HTTP communication is accepted or whether transport security (HTTPS and HSTS) is strictly enforced.",
+      "remediation_guidance": "Redirect all HTTP requests to HTTPS and enable HSTS with a minimum max-age of 31536000."
+    },
+    "RULE-SEC-004": {
+      "rule_id": "RULE-SEC-004",
+      "name": "Information Disclosure Through Headers",
+      "owasp_code": "A05",
+      "asvs_control": "V14.3.3",
+      "cwe_id": "CWE-200",
+      "default_severity": "LOW",
+      "default_confidence": "HIGH",
+      "description": "Inspects HTTP response headers for disclosure of server technologies, exact software versions, and runtime framework identifiers.",
+      "remediation_guidance": "Suppress or strip banner and framework disclosure headers (e.g. server_tokens off in Nginx, ServerSignature Off in Apache)."
+    },
+    "RULE-SEC-005": {
+      "rule_id": "RULE-SEC-005",
+      "name": "Insecure CORS Configuration Indicators",
+      "owasp_code": "A05",
+      "asvs_control": "V14.5.1",
+      "cwe_id": "CWE-942",
+      "default_severity": "MEDIUM",
+      "default_confidence": "HIGH",
+      "description": "Evaluates Cross-Origin Resource Sharing (CORS) headers to ensure the application does not allow arbitrary external origins with credentials.",
+      "remediation_guidance": "Maintain an explicit allowlist of trusted origins rather than wildcards or null reflection."
+    },
+    "RULE-SEC-006": {
+      "rule_id": "RULE-SEC-006",
+      "name": "Missing CSRF Protection Indicators",
+      "owasp_code": "A01",
+      "asvs_control": "V4.2.1",
+      "cwe_id": "CWE-352",
+      "default_severity": "MEDIUM",
+      "default_confidence": "HIGH",
+      "description": "Inspects state-modifying HTML forms (POST, PUT, DELETE) to verify the presence of anti-CSRF challenge tokens or protective request headers.",
+      "remediation_guidance": "Add an anti-CSRF token hidden input field and validate it server-side on submission."
+    },
+    "RULE-SEC-007": {
+      "rule_id": "RULE-SEC-007",
+      "name": "Unsafe Client-Side Configuration Exposure",
+      "owasp_code": "A05",
+      "asvs_control": "V14.3.1",
+      "cwe_id": "CWE-798",
+      "default_severity": "HIGH",
+      "default_confidence": "HIGH",
+      "description": "Audits client-side HTML, JavaScript bundles, and configuration objects to identify exposed credentials, private keys, debug toggles, or internal backend addresses.",
+      "remediation_guidance": "Remove sensitive credentials from client bundles and store them securely in backend environment variables."
+    },
+    "RULE-SEC-008": {
+      "rule_id": "RULE-SEC-008",
+      "name": "Sensitive Information in Responses",
+      "owasp_code": "A05",
+      "asvs_control": "V7.4.1",
+      "cwe_id": "CWE-209",
+      "default_severity": "HIGH",
+      "default_confidence": "HIGH",
+      "description": "Audits HTTP response bodies to identify exposed application stack traces, database diagnostic error messages, internal network IPs, or environment configurations.",
+      "remediation_guidance": "Implement centralized generic error handlers that display friendly user messages while logging stack traces securely server-side only."
+    }
+  }
+}
