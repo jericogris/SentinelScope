@@ -12,7 +12,6 @@ services:
     dockerContext: .
     plan: free
     healthCheckPath: /api/v1/health
-    preDeployCommand: alembic upgrade head
     envVars:
       - key: APP_ENV
         value: production
