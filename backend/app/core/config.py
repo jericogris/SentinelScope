@@ -1,7 +1,7 @@
 """
 Application Configuration and Settings
 """
-from typing import Any, List
+from typing import Any, List, Union
 from pydantic_settings import BaseSettings
 from pydantic import field_validator
 import json
@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     API_V1_STR: str = "/api/v1"
 
     # CORS
-    ALLOWED_ORIGINS: List[str] = [
+    ALLOWED_ORIGINS: Union[str, List[str]] = [
         "http://localhost:3000",
         "http://127.0.0.1:3000",
         "http://localhost:8000",
