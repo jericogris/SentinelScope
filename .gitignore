@@ -31,7 +31,7 @@ yarn-error.log*
 .env.production
 
 # Evidence & build info
-evidence/
+/evidence/
 *.tsbuildinfo
 
 # IDEs & System
