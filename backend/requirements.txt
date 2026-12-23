@@ -19,4 +19,7 @@ passlib[bcrypt]>=1.7.4
 cryptography>=42.0.0
 email-validator>=2.0.0
 pyjwt>=2.8.0
+markdown>=3.5
+fpdf>=1.7.2
+cvss>=3.0
 
