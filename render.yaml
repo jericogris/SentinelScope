@@ -43,4 +43,4 @@ services:
         fromService:
           type: web
           name: sentinelscope-backend
-          property: hostport
+          envVarKey: RENDER_EXTERNAL_URL
